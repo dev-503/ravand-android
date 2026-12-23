@@ -1,0 +1,53 @@
+name: Build & Publish Android Releases
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to attach APKs to'
+        required: true
+        default: 'v2.1.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build slim Admin & Employee release APKs
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleAdminRelease :app:assembleEmployeeRelease --no-daemon
+
+      - name: Prepare renamed APKs
+        run: |
+          mkdir -p dist
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          cp android/app/build/outputs/apk/admin/release/app-admin-release.apk "dist/Ravand-Admin-${TAG}.apk"
+          cp android/app/build/outputs/apk/employee/release/app-employee-release.apk "dist/Ravand-Employee-${TAG}.apk"
+          ls -lh dist/
+
+      - name: Attach APKs to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          files: |
+            dist/Ravand-Admin-*.apk
+            dist/Ravand-Employee-*.apk
