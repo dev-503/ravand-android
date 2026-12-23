@@ -1,0 +1,16 @@
+# محافظت از فایل‌های حساس و ارسال هدر Authorization به PHP
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Authorization} ^(.*)
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+</IfModule>
+
+<FilesMatch "^(config\.php|db\.php|auth\.php|helpers\.php)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(db|sqlite|sqlite3|log)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes

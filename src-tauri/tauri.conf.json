@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Ravand",
+  "version": "1.0.5",
+  "identifier": "ir.ravand.app",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "رَوَند | Ravand",
+        "width": 1400,
+        "height": 900,
+        "minWidth": 1100,
+        "minHeight": 700,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/ravand.ico"
+    ],
+    "category": "Business",
+    "shortDescription": "رَوَند — سامانه حضور و غیاب",
+    "longDescription": "سامانه حضور و غیاب رَوَند (Ravand) برای ویندوز. دیتابیس محلی SQLite و ورود پرسنل با Google Authenticator (TOTP).",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerHooks": "./installer-hooks.nsh",
+        "installerIcon": "icons/ravand.ico"
+      }
+    },
+    "resources": {
+      "icons/ravand.ico": "icons/ravand.ico"
+    }
+  }
+}

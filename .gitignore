@@ -1,0 +1,26 @@
+# Build artifacts
+/target/
+/gen/
+/gen/schemas/
+src-tauri/target/
+
+# Android build & local config
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/app/build/
+*.apk
+*.aab
+
+# Database & runtime uploads
+*.db
+*.db-wal
+*.db-shm
+backend/data/.schema_*.ok
+backend/uploads/faces/*
+backend/uploads/selfies/*
+
+# Node & temp
+node_modules/
+*.bak
+temp_*
